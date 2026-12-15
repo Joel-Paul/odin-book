@@ -1,5 +1,6 @@
 class CommentsController < ApplicationController
   before_action :get_commentable, only: [ :create ]
+  before_action :authenticate_user!
 
   def create
     @comment = Comment.create(user: current_user, commentable: @commentable, content: params[:content])
