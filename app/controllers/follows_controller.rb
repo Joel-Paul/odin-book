@@ -3,6 +3,7 @@ class FollowsController < ApplicationController
 
   def create
     @follow = current_user.followings.build(following_id: params[:following_id])
+    @follow.save
     redirect_back_or_to posts_url
   end
 

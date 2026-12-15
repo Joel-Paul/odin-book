@@ -1,6 +1,7 @@
 class LikesController < ApplicationController
   def create
-    @like = current_user.likes.build(post_id: params[:post_id].to_i)
+    @like = current_user.likes.build(post_id: params[:post_id])
+    @like.save
     redirect_back_or_to posts_url
   end
 
