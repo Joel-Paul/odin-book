@@ -1,9 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  post: one
   user: foo
+  likable: one
+  likable_type: Post
 
 two:
-  post: one
   user: bar
+  likable: one
+  likable_type: Post

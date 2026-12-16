@@ -1,7 +1,6 @@
 class Like < ApplicationRecord
-  validates :post, :user, presence: true
-  validates :post, uniqueness: { scope: :user }
+  validates :likable_id, uniqueness: { scope: [ :likable_type, :user ] }
 
-  belongs_to :post
   belongs_to :user
+  belongs_to :likable, polymorphic: true
 end

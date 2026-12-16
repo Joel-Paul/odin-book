@@ -1,4 +1,7 @@
 <div class="post">
+  <% post_type = post.class.name %>
+  <% post_id = post.id %>
+
   <div class="author">
     <strong><%= post.author.username %></strong>
 
@@ -16,11 +19,11 @@
 
   <div class="likes">
     <%= post.likes.count %> likes
-    <% like = Like.find_by(user: current_user, post: post) %>
+    <% like = Like.find_by(user: current_user, likable_type: post_type, likable_id: post_id) %>
     <% if like %>
       <%= button_to "Unlike", like, method: :delete %>
     <% else %>
-      <%= button_to "Like", likes_url, params: { post_id: post.id } %>
+      <%= button_to "Like", likes_url, params: { likable_type: post_type, likable_id: post_id } %>
     <% end %>
   </div>
   
@@ -32,8 +35,8 @@
     <% end %>
 
     <%= form_with url: comments_url do |f| %>
-      <%= f.hidden_field :commentable_type, value: post.class.name %>
-      <%= f.hidden_field :commentable_id, value: post.id %>
+      <%= f.hidden_field :commentable_type, value: post_type %>
+      <%= f.hidden_field :commentable_id, value: post_id %>
       <div>
         <%= f.text_field :content %>
       </div>
