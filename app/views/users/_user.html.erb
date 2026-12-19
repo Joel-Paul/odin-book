@@ -1,0 +1,13 @@
+<div class="user">
+    <%= image_tag avatar_url(user.email) %>
+    <strong>
+        <%= link_to user.username, user_path(user) %>
+    </strong>
+
+    <% follow = Follow.find_by(follower: current_user, following: user) %>
+    <% if follow %>
+        <%= button_to "Unfollow", follow, method: :delete %>
+    <% elsif current_user != user %>
+        <%= button_to "Follow", follows_url, params: { following_id: user.id } %>
+    <% end %>
+</div>

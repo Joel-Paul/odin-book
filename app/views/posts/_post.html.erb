@@ -2,21 +2,14 @@
   <% post_type = post.class.name %>
   <% post_id = post.id %>
 
-  <div class="author">
-    <%= image_tag avatar_url(post.author.email) %>
-    <strong><%= post.author.username %></strong>
-
-    <% follow = Follow.find_by(follower: current_user, following: post.author) %>
-    <% if follow %>
-      <%= button_to "Unfollow", follow, method: :delete %>
-    <% elsif current_user != post.author %>
-      <%= button_to "Follow", follows_url, params: { following_id: post.author.id } %>
-    <% end %>
-  </div>
+  <%= render "users/user", user: post.author %>
 
   <div class="content">
     <%= post.content %>
   </div>
+  <% if current_user == post.author %>
+    <%= link_to "Edit", edit_post_path(post) %>
+  <% end %>
 
   <div class="likes">
     <%= post.likes.count %> likes

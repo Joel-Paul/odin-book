@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
+  resources :users, only: [ :index, :show ]
   resources :posts
   resources :follows, only: [ :create, :destroy ]
   resources :likes, only: [ :create, :destroy ]

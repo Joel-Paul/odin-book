@@ -1,0 +1,15 @@
+<%= link_to "All users", users_path %>
+
+<h1>Profile</h1>
+
+<%= render "user", user: @user %>
+
+<h2>Posts</h2>
+
+<div>
+  <% @user.posts.each do | post | %>
+    <br>
+    <%= render "posts/post", post: post %>
+  <% end %>
+</div>
+
